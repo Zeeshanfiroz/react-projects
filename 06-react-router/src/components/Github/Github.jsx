@@ -18,7 +18,7 @@ function Github() {
   return (
     <>
     <div className='text-center m-5 bg-gray-500 text-white p-4'>Github following: {data.following}</div>
-    <img src={data.avtar_url} alt="git profile" />
+    <img src={data.avatar_url} alt="git profile" />
     </>
   )
 }

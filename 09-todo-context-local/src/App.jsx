@@ -6,7 +6,14 @@ import { TodoItem } from './Components'
 import { TodoForm} from './Components'
 
 function App() {
-  const [todos, setTodos] = useState([])
+  const [todos, setTodos] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('zeeshan.context.todos'))
+      return Array.isArray(saved) ? saved : []
+    } catch {
+      return []
+    }
+  })
 
   const addTodo =(todo)=>{
     setTodos((prev)=>[...prev,{id: Date.now(), ...todo}])
@@ -28,14 +35,11 @@ function App() {
   }
 
   useEffect(() => {
-    const todos = JSON.parse(localStorage.getItem("todos"))
-    if (todos && todos.lenght>0) {
-      setTodos(todos)
+    try {
+      localStorage.setItem('zeeshan.context.todos', JSON.stringify(todos))
+    } catch {
+      console.warn('Storage unavailable. Changes will only last for this session.')
     }
-  }, [])
-
-  useEffect(() => {
-    localStorage.setItem("todos" , JSON.stringify(todos))
   }, [todos])
   
   

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useTodo } from '../assets/Context/todocontext';
+import { useTodo } from '../assets/Context/TodoContext';
 
 function TodoItem({ todo }) {
     const [isTodoEditable, setIsTodoEditable] = useState(false)

@@ -2,8 +2,8 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import { ThemeProvider } from './Contexts/Theme'
-import ThemeBtn from './components/ThemeBtn'
-import Card from './components/card'
+import ThemeBtn from './Components/ThemeBtn'
+import Card from './Components/Card'
 
 function App() {
   const [themeMode, setThemeMode]= useState("light")

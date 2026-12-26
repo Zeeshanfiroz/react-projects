@@ -17,7 +17,11 @@ function App() {
      if (numAl) str += "0123456789"
      if (charAl) str += "`~!@#$%^&*()_-+={}[]/><"
     for (let i = 1 ; i <= length; i++) {
-      let char = Math.floor(Math.random()*str.length + 1)
+      const byte = new Uint8Array(1)
+      do {
+        crypto.getRandomValues(byte)
+      } while (byte[0] >= 256 - (256 % str.length))
+      const char = byte[0] % str.length
       pass += str.charAt(char)
     }
     setPassword(pass)

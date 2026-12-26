@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState } from 'react';
-import { useTodo } from '../assets/Context/todocontext';
+import { useTodo } from '../assets/Context/TodoContext';
 function TodoForm() {
     const [todo, setTodo] = useState("")
     const {addTodo}= useTodo()
